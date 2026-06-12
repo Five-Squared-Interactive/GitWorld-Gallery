@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<veml xmlns="http://www.fivesqd.com/schemas/veml/3.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <metadata>
+    <title>The Gallery</title>
+    <capability>javascript</capability>
+    <script>scripts/lib/thirdpersoncharacter.js</script>
+    <script>scripts/init.js</script>
+    <script>scripts/bridge.js</script>
+    <!-- Movement, mouse look, and jumping are handled natively by the
+         WebVerse rig (see scripts/lib/thirdpersoncharacter.js). -->
+    <controlflags>
+      <left-vr-pointer>teleport</left-vr-pointer>
+      <right-vr-pointer>ui</right-vr-pointer>
+      <left-vr-poker>false</left-vr-poker>
+      <right-vr-poker>false</right-vr-poker>
+      <left-hand-interaction>false</left-hand-interaction>
+      <right-hand-interaction>false</right-hand-interaction>
+      <turn-locomotion>snap</turn-locomotion>
+      <joystick-motion>true</joystick-motion>
+      <left-grab-move>true</left-grab-move>
+      <right-grab-move>false</right-grab-move>
+      <two-handed-grab-move>false</two-handed-grab-move>
+    </controlflags>
+    <!-- Multiplayer: activated automatically by the deploy workflow when
+         the GitWorlds service is reachable. To disable, remove this block. -->
+    <synchronizationservice type="vss"
+        address="wss://mqtt.webverse.info:15526"
+        id="REPLACE-WITH-YOUR-UUID"
+        session="the-gallery" />
+  </metadata>
+  <environment>
+
+    <!-- === ATMOSPHERE === -->
+    <background>
+      <lite-procedural-sky sun-entity-tag="sun"
+                           day-night-cycle-enabled="false"
+                           sun-enabled="true" sun-diameter="3"
+                           ground-enabled="true" ground-color="#6a7a5a"
+                           day-horizon-color="#e8d8c0" day-sky-color="#3a78c2"
+                           clouds-enabled="true" stars-enabled="true"
+                           moon-enabled="true" />
+    </background>
+    <effects>
+      <lite-fog fog-enabled="true" color="#d8d0c0" density="0.002" />
+    </effects>
+
+    <!-- === LIGHTING === -->
+    <entity xsi:type="light" tag="sun" id="39ec432a-0c6e-468e-b916-768adb0a5b21">
+      <transform xsi:type="scaletransform">
+        <position x="0" y="75" z="0" />
+        <rotation x="0.4177" y="-0.2506" z="0" w="0.8733" />
+        <scale x="1" y="1" z="1" />
+      </transform>
+    </entity>
+
+    <!-- === GROUND ===
+         NOTE: plane, cube, and cylinder primitives are anchored at their
+         minimum corner; offset position by half the scale to center. -->
+    <entity xsi:type="planemesh" tag="ground" id="2f21a20c-9486-4e80-a53b-e38860c0f3ce">
+      <transform xsi:type="scaletransform">
+        <position x="-250" y="0" z="-250" />
+        <rotation x="0" y="0" z="0" w="1" />
+        <scale x="500" y="1" z="500" />
+      </transform>
+    </entity>
+    <entity xsi:type="cylindermesh" tag="platform" id="a1dadea1-40a9-4f78-a9cf-b511512cae8b">
+      <transform xsi:type="scaletransform">
+        <position x="-3" y="0" z="-3" />
+        <rotation x="0" y="0" z="0" w="1" />
+        <scale x="6" y="0.3" z="6" />
+      </transform>
+    </entity>
+    <!-- === PAVILION (open side faces spawn) === -->
+    <entity xsi:type="mesh" tag="pavilion" id="16565b08-318a-4c82-9449-bcc607d911b4">
+      <transform xsi:type="scaletransform">
+        <position x="0" y="0" z="12" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/pavilion.glb</mesh-name>
+      <mesh-resource>models/pavilion.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="pedestal" id="f2821bbc-63a7-4a08-974f-f1047b3906f4">
+      <transform xsi:type="scaletransform">
+        <position x="-4.5" y="0.15" z="14.5" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/pedestal.glb</mesh-name>
+      <mesh-resource>models/pedestal.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="sculpture" id="5b97cfce-33c7-4025-9353-8f6dbbe87805">
+      <transform xsi:type="scaletransform">
+        <position x="-4.5" y="1.21" z="14.5" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/sculpture_a.glb</mesh-name>
+      <mesh-resource>models/sculpture_a.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="pedestal" id="144734e5-d64a-4a14-95df-15034134506f">
+      <transform xsi:type="scaletransform">
+        <position x="4.5" y="0.15" z="14.5" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/pedestal.glb</mesh-name>
+      <mesh-resource>models/pedestal.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="sculpture" id="d6e740bb-6e97-4b23-88b3-ffca621153f9">
+      <transform xsi:type="scaletransform">
+        <position x="4.5" y="1.21" z="14.5" />
+        <rotation x="0" y="0.5736" z="0" w="0.8192" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/sculpture_b.glb</mesh-name>
+      <mesh-resource>models/sculpture_b.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="pedestal" id="dee822dd-29fb-4f46-a664-a220dcf452d1">
+      <transform xsi:type="scaletransform">
+        <position x="-4.5" y="0.15" z="10.5" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/pedestal.glb</mesh-name>
+      <mesh-resource>models/pedestal.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="sculpture" id="1e07f1b0-ff15-4e93-a72f-343cc498930e">
+      <transform xsi:type="scaletransform">
+        <position x="-4.5" y="1.21" z="10.5" />
+        <rotation x="0" y="0.9397" z="0" w="0.342" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/sculpture_b.glb</mesh-name>
+      <mesh-resource>models/sculpture_b.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="pedestal" id="d1e9bec4-2d61-4ff3-a187-f2949ff06d5a">
+      <transform xsi:type="scaletransform">
+        <position x="4.5" y="0.15" z="10.5" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/pedestal.glb</mesh-name>
+      <mesh-resource>models/pedestal.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="sculpture" id="3e9d6462-70f9-4f55-915f-77836396e6a6">
+      <transform xsi:type="scaletransform">
+        <position x="4.5" y="1.21" z="10.5" />
+        <rotation x="0" y="0.9659" z="0" w="-0.2588" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/sculpture_a.glb</mesh-name>
+      <mesh-resource>models/sculpture_a.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="art" id="013bd71a-e50b-41dd-85e5-7282484cdfa4">
+      <transform xsi:type="scaletransform">
+        <position x="-4.5" y="1.25" z="17.62" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/art_stripes.glb</mesh-name>
+      <mesh-resource>models/art_stripes.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="art" id="c00ccb80-f2aa-4e9f-9d5b-ad3b7f4f9b89">
+      <transform xsi:type="scaletransform">
+        <position x="0" y="1.25" z="17.62" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/art_circles.glb</mesh-name>
+      <mesh-resource>models/art_circles.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="art" id="d26253ab-4efd-4666-806d-1de8bd7ba553">
+      <transform xsi:type="scaletransform">
+        <position x="4.5" y="1.25" z="17.62" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/art_peaks.glb</mesh-name>
+      <mesh-resource>models/art_peaks.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="art" id="63df0c7c-4c43-4e12-9d70-04095e41c628">
+      <transform xsi:type="scaletransform">
+        <position x="7.6" y="1.25" z="12.5" />
+        <rotation x="0" y="0.7071" z="0" w="0.7071" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/art_peaks.glb</mesh-name>
+      <mesh-resource>models/art_peaks.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="art" id="dcf2b816-f7a5-48fc-b833-e4a6ba86c50b">
+      <transform xsi:type="scaletransform">
+        <position x="-7.6" y="1.25" z="12.5" />
+        <rotation x="0" y="-0.7071" z="0" w="0.7071" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/art_stripes.glb</mesh-name>
+      <mesh-resource>models/art_stripes.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="bench" id="e8e28032-69f4-46b4-9a78-4b09f589bb76">
+      <transform xsi:type="scaletransform">
+        <position x="-1.6" y="0.15" z="12.5" />
+        <rotation x="0" y="0.7071" z="0" w="0.7071" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/gallery_bench.glb</mesh-name>
+      <mesh-resource>models/gallery_bench.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="bench" id="04061082-3ff4-4a3b-b14a-68ebed5333ff">
+      <transform xsi:type="scaletransform">
+        <position x="1.6" y="0.15" z="12.5" />
+        <rotation x="0" y="-0.7071" z="0" w="0.7071" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/gallery_bench.glb</mesh-name>
+      <mesh-resource>models/gallery_bench.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="plant" id="d202a6c3-ea70-454d-9c15-6a80e14ee1ad">
+      <transform xsi:type="scaletransform">
+        <position x="-7" y="0.15" z="17" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/potted_plant.glb</mesh-name>
+      <mesh-resource>models/potted_plant.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="plant" id="21992ed7-9b9b-482c-8ac7-53e59894cb0b">
+      <transform xsi:type="scaletransform">
+        <position x="7" y="0.15" z="17" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/potted_plant.glb</mesh-name>
+      <mesh-resource>models/potted_plant.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="plant" id="f8fb07e3-7c7c-4357-97bf-adc7c0f7798d">
+      <transform xsi:type="scaletransform">
+        <position x="-7.2" y="0.15" z="6.8" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/potted_plant.glb</mesh-name>
+      <mesh-resource>models/potted_plant.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="plant" id="47b52581-9beb-4afd-8827-d4aa487dd54e">
+      <transform xsi:type="scaletransform">
+        <position x="7.2" y="0.15" z="6.8" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/potted_plant.glb</mesh-name>
+      <mesh-resource>models/potted_plant.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="plant" id="82b4f92e-b0c9-40fd-8a54-c68019956dfd">
+      <transform xsi:type="scaletransform">
+        <position x="-2.8" y="0" z="5.2" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/potted_plant.glb</mesh-name>
+      <mesh-resource>models/potted_plant.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="plant" id="edd6216e-aa4e-4aad-bc7e-cc58d6150c31">
+      <transform xsi:type="scaletransform">
+        <position x="2.8" y="0" z="5.2" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/potted_plant.glb</mesh-name>
+      <mesh-resource>models/potted_plant.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="pedestal" id="df02a8bc-9fd7-4ea4-8d6d-dd33592d6765">
+      <transform xsi:type="scaletransform">
+        <position x="-1.5" y="0" z="3.5" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/pedestal.glb</mesh-name>
+      <mesh-resource>models/pedestal.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="sculpture" id="6c019cb8-83b7-40e7-8e90-567b217ee771">
+      <transform xsi:type="scaletransform">
+        <position x="-1.5" y="1.06" z="3.5" />
+        <rotation x="0" y="0.2588" z="0" w="0.9659" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/sculpture_a.glb</mesh-name>
+      <mesh-resource>models/sculpture_a.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="pedestal" id="4640733f-7f34-4f8c-8ede-c80b87d041b4">
+      <transform xsi:type="scaletransform">
+        <position x="1.5" y="0" z="3.5" />
+        <rotation x="0" y="0.0" z="0" w="1.0" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/pedestal.glb</mesh-name>
+      <mesh-resource>models/pedestal.glb</mesh-resource>
+    </entity>
+    <entity xsi:type="mesh" tag="sculpture" id="ebceb592-65b7-47a7-b05b-200cecb368f1">
+      <transform xsi:type="scaletransform">
+        <position x="1.5" y="1.06" z="3.5" />
+        <rotation x="0" y="0.9848" z="0" w="-0.1736" />
+        <scale x="1.0" y="1.0" z="1.0" />
+      </transform>
+      <mesh-name>models/sculpture_b.glb</mesh-name>
+      <mesh-resource>models/sculpture_b.glb</mesh-resource>
+    </entity>
+
+    <!-- === WELCOME PANEL === -->
+    <entity xsi:type="html" tag="welcome-panel" id="d12aaaca-ac3d-46a3-abb9-e617366c2e8e"
+            url="panels/welcome.html"
+            on-message="OnPanelMessage(?)">
+      <transform xsi:type="canvastransform">
+        <position-percent x="0.02" y="0.02" />
+        <size-percent x="0.22" y="0.35" />
+      </transform>
+    </entity>
+
+  </environment>
+</veml>
